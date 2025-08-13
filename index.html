@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Modern Frontend Technologies Showcase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@preact/signals-core@1.5.1/dist/signals-core.min.js"></script>
+    <script src="https://cdn.skypack.dev/@microsoft/fast-element"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#111111',
+                        secondary: '#f5f5f5',
+                        accent: '#2563eb'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 min-h-screen">
+    <header class="relative overflow-hidden bg-primary text-white">
+        <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+            <div class="flex items-center">
+                <h1 class="text-2xl font-bold font-geist-mono">Frontend<span class="text-accent">Oracle</span></h1>
+                <div class="ml-6 flex space-x-2">
+                    <button id="en-lang" class="px-2 py-1 rounded border border-white/20 hover:bg-white/10 transition">EN</button>
+                    <button id="zh-lang" class="px-2 py-1 rounded border border-white/20 hover:bg-white/10 transition">中文</button>
+                </div>
+            </div>
+            <div class="relative">
+                <button id="voice-search-trigger" class="flex items-center space-x-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2c-1.7 0-3 1.2-3 2.6v6.8c0 1.4 1.3 2.6 3 2.6s3-1.2 3-2.6V4.6C15 3.2 13.7 2 12 2z"></path>
+                        <path d="M9 15c-3.1 0-6 1.8-6 4.5v.5h18v-.5c0-2.7-2.9-4.5-6-4.5"></path>
+                    </svg>
+                    <span class="lang-en">Voice Search</span>
+                    <span class="lang-zh hidden">语音搜索</span>
+                </button>
+                <div id="voice-search-panel" class="hidden absolute right-0 top-12 w-72 rounded-lg bg-white dark:bg-gray-800 shadow-xl p-4 z-50">
+                    <div id="voice-search-status" class="text-center mb-3">
+                        <span class="lang-en">Click to start speaking</span>
+                        <span class="lang-zh hidden">点击开始语音输入</span>
+                    </div>
+                    <div class="flex justify-center">
+                        <button id="voice-search-button" class="w-14 h-14 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                <line x1="12" x2="12" y1="19" y2="22"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="voice-results" class="mt-3 text-sm"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 py-16 md:py-24">
+            <div class="max-w-3xl">
+                <h2 class="text-5xl font-bold mb-6">
+                    <span class="lang-en">Next-Gen Frontend Technologies</span>
+                    <span class="lang-zh hidden">下一代前端技术</span>
+                </h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    <span class="lang-en">Discover 12 cutting-edge frontend technologies that are revolutionizing web development</span>
+                    <span class="lang-zh hidden">探索12种正在革新Web开发的前沿前端技术</span>
+                </p>
+                <button id="showcase-cta" class="px-6 py-3 bg-accent hover:bg-blue-600 text-white rounded-lg shadow-lg transition-all">
+                    <span class="lang-en">Explore Technologies</span>
+                    <span class="lang-zh hidden">探索技术</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="absolute -bottom-10 left-0 w-full h-20 bg-gradient-to-b from-primary to-transparent"></div>
+        <div id="3d-background" class="absolute inset-0 opacity-30"></div>
+    </header>
+
+    <main class="container mx-auto px-4 py-16 space-y-32">
+        <!-- AI-Driven Design Section -->
+        <section id="ai-driven-design" class="relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block py-1 px-3 rounded bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 mb-3 font-medium text-sm">01</span>
+                    <h2 class="text-3xl font-bold mb-4">
+                        <span class="lang-en">AI-Driven Design</span>
+                        <span class="lang-zh hidden">AI驱动设计</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        <span class="lang-en">Leverage machine learning to automatically generate and optimize user interfaces based on design principles and user behavior patterns.</span>
+                        <span class="lang-zh hidden">利用机器学习根据设计原则和用户行为模式自动生成和优化用户界面。</span>
+                    </p>
+                    <div class="ai-design-demo neumorphic-card p-4">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">
+                                <span class="lang-en">Describe your UI needs:</span>
+                                <span class="lang-zh hidden">描述您的UI需求：</span>
+                            </label>
+                            <textarea id="ai-prompt" class="w-full p-3 border rounded-lg bg-white/50 dark:bg-black/20" rows="3" placeholder="e.g. A
+ login form with dark theme, rounded corners and subtle shadows"></textarea>
+                        </div>
+                        <button id="generate-ui-btn" class="px-4 py-2 bg-accent text-white rounded-lg hover:bg-blue-600 transition-colors">
+                            <span class="lang-en">Generate UI</span>
+                            <span class="lang-zh hidden">生成界面</span>
+                        </button>
+                        <div id="ai-ui-output" class="mt-6 border rounded-lg p-4 min-h-[200px] bg-white dark:bg-gray-800 hidden"></div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://miro.medium.com/v2/resize:fit:1400/0*98ISUMSDMnhvebMH.jpg" alt="AI-Driven Design" class="rounded-lg shadow-lg w-full">
+                    <div class="absolute -right-4 -bottom-4 bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 8V4H8"></path><path d="M4 8L12 20L20 8"></path>
+                            <path d="M20 4H16V8"></path><path d="M8 12H16"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Interaction Section -->
+        <section id="3d-interaction" class="relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <div id="3d-container" class="neumorphic-card h-[400px] rounded-lg overflow-hidden"></div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <span class="inline-block py-1 px-3 rounded bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 mb-3 font-medium text-sm">02</span>
+                    <h2 class="text-3xl font-bold mb-4">
+                        <span class="lang-en">3D Interaction</span>
+                        <span class="lang-zh hidden">3D交互</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        <span class="lang-en">Create immersive web experiences with interactive 3D elements using WebGL and Three.js. Engage users with interactive objects they can rotate, zoom and manipulate.</span>
+                        <span class="lang-zh hidden">使用WebGL和Three.js创建带有交互式3D元素的沉浸式Web体验。通过用户可以旋转、缩放和操作的交互对象吸引用户。</span>
+                    </p>
+                    <div class="flex space-x-4">
+                        <button id="rotate-3d" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+                            <span class="lang-en">Rotate</span>
+                            <span class="lang-zh hidden">旋转</span>
+                        </button>
+                        <button id="change-color-3d" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors">
+                            <span class="lang-en">Change Color</span>
+                            <span class="lang-zh hidden">更改颜色</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Neumorphism Section -->
+        <section id="neumorphism" class="relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block py-1 px-3 rounded bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200 mb-3 font-medium text-sm">03</span>
+                    <h2 class="text-3xl font-bold mb-4">
+                        <span class="lang-en">Neumorphism</span>
+                        <span class="lang-zh hidden">新拟态</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        <span class="lang-en">A modern design trend that combines elements of skeuomorphism and flat design, creating soft, extruded plastic-like interfaces through strategic use of shadows and highlights.</span>
+                        <span class="lang-zh hidden">一种现代设计趋势，结合了拟物化和扁平化设计的元素，通过战略性地使用阴影和高光创造柔和、凸出的塑料状界面。</span>
+                    </p>
+                    <div class="neu-controls grid grid-cols-2 gap-4">
+                        <div class="neu-toggle-container">
+                            <label class="neu-label mb-2 block text-sm font-medium">
+                                <span class="lang-en">Light Mode</span>
+                                <span class="lang-zh hidden">亮色模式</span>
+                            </label>
+                            <div class="neu-toggle">
+                                <input type="checkbox" id="neu-mode-toggle" class="hidden">
+                                <label for="neu-mode-toggle" class="neu-toggle-btn"></label>
+                            </div>
+                        </div>
+                        <div class="neu-slider-container">
+                            <label class="neu-label mb-2 block text-sm font-medium">
+                                <span class="lang-en">Intensity</span>
+                                <span class="lang-zh hidden">强度</span>
+                            </label>
+                            <input type="range" id="neu-intensity" min="0" max="100" value="50" class="neu-slider">
+                        </div>
+                    </div>
+                </div>
+                <div class="neu-demo-container p-8 rounded-xl">
+                    <div class="neu-card p-6 rounded-xl">
+                        <div class="neu-icon mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Neumorphic UI</h3>
+                        <p class="text-sm mb-4">Experience the soft, elegant interfaces of neumorphic design.</p>
+                        <div class="neu-button-demo">
+                            <button class="neu-button py-2 px-4 rounded-lg">
+                                <span class="lang-en">Click Me</span>
+                                <span class="lang-zh hidden">点击我</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HTMX Section -->
+        <section id="htmx" class="relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="rounded-lg overflow-hidden border dark:border-gray-700">
+                        <div class="flex items-center justify-between bg-gray-100 dark:bg-gray-800 px-4 py-2 border-b dark:border-gray-700">
+                            <div class="flex space-x-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <div class="text-xs font-mono">htmx-demo.html</div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-900 p-6">
+                            <div id="htmx-demo" class="font-mono text-sm">
+                                <div class="mb-4">
+                                    <img src="https://svgmix.com/uploads/1370fe-htmx.svg" alt="HTMX Logo" class="h-10">
+                                </div>
+                                <div class="space-y-4">
+                                    <div>
+                                        <button class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded"
+                                               hx-get="/api/users"
+                                               hx-trigger="click"
+                                               hx-target="#user-list"
+                                               hx-swap="innerHTML">
+                                            <span class="lang-en">Load Users</span>
+                                            <span class="lang-zh hidden">加载用户</span>
+                                        </button>
+                                    </div>
+                                    <div id="user-list" class="border rounded p-3 min-h-[100px] bg-gray-50 dark:bg-gray-800">
+                                        <span class="text-gray-500 dark:text-gray-400 italic">
+                                            <span class="lang-en">User data will appear here...</span>
+                                            <span class="lang-zh hidden">用户数据将显示在这里...</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <span class="inline-block py-1 px-3 rounded bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 mb-3 font-medium text-sm">04</span>
+                    <h2 class="text-3xl font-bold mb-4">
+                        <span class="lang-en">HTMX</span>
+                        <span class="lang-zh hidden">HTMX</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        <span class="lang-en">Access modern browser features directly from HTML, rather than JavaScript. HTMX allows you to build modern user interfaces with the simplicity and power of hypertext.</span>
+                        <span class="lang-zh hidden">直接从HTML而非JavaScript访问现代浏览器功能。HTMX让您能够以超文本的简单性和强大功能构建现代用户界面。</span>
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span class="lang-en">No JavaScript required</span>
+                            <span class="lang-zh hidden">无需JavaScript</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span class="lang-en">Simple, declarative syntax</span>
+                            <span class="lang-zh hidden">简单、声明式语法</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span class="lang-en">Progressive enhancement</span>
+                            <span class="lang-zh hidden">渐进增强</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rust Tools Section -->
+        <section id="rust-tools" class="relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block py-1 px-3 rounded bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 mb-3 font-medium text-sm">05</span>
+                    <h2 class="text-3xl font-bold mb-4">
+                        <span class="lang-en">Rust Toolchain</span>
+                        <span class="lang-zh hidden">Rust工具链</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        <span class="lang-en">Leverage Rust's speed, reliability, and efficient compilation to build powerful frontend tools. Modern tools like SWC and Deno are written in Rust, offering significant performance improvements.</span>
+                        <span class="lang-zh hidden">利用Rust的速度、可靠性和高效编译来构建强大的前端工具。现代工具如SWC和Deno都是用Rust编写的，提供显著的性能改进。</span>
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-orange-100 dark:bg-orange-900/50 p-3 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-orange-600 dark:text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">SWC (Speedy Web Compiler)</h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">20x faster than Babel for JavaScript transpilation</span>
+                                    <span class="lang-zh hidden">JavaScript转译速度比Babel快20倍</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-orange-100 dark:bg-orange-900/50 p-3 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-orange-600 dark:text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Bundlers & Build Tools</span>
+                                    <span class="lang-zh hidden">打包器和构建工具</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Lightning fast compilation and bundling</span>
+                                    <span class="lang-zh hidden">闪电般快速的编译和打包</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="rust-demo-performance" class="mt-6 bg-gray-100 dark:bg-gray-800 rounded-lg p-4">
+                        <div class="text-sm font-medium mb-2">
+                            <span class="lang-en">Performance Comparison:</span>
+                            <span class="lang-zh hidden">性能比较：</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span>Babel</span>
+                                    <span>2.5s</span>
+                                </div>
+                                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+                                    <div class="bg-gray-500 h-2.5 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span>SWC (Rust)</span>
+                                    <span>0.12s</span>
+                                </div>
+                                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+                                    <div class="bg-orange-600 h-2.5 rounded-full" style="width: 5%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="rounded-lg overflow-hidden border dark:border-gray-700">
+                        <div class="flex items-center justify-between bg-gray-100 dark:bg-gray-800 px-4 py-2 border-b dark:border-gray-700">
+                            <div class="flex space-x-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <div class="text-xs font-mono">build.js</div>
+                        </div>
+                        <div class="bg-black p-6 overflow-hidden">
+                            <pre class="text-green-400 font-mono text-sm overflow-x-auto">
+<span class="text-gray-500">// Rust-powered build process</span>
+$ npm run build
+
+<span class="text-purple-400">@swc/core</span> compiling...
+<span class="text-yellow-400">⚡ Compiled 328 modules in 0.12s</span>
+
+<span class="text-gray-400">asset</span> <span class="text-white">main.js</span>     <span class="text-yellow-400">526 kB</span>    <span class="text-gray-500">[emitted]</span>
+<span class="text-gray-400">asset</span> <span class="text-white">vendor.js</span>   <span class="text-yellow-400">1.2 MB</span>     <span class="text-gray-500">[emitted]</span>
+<span class="text-gray-400">asset</span> <span class="text-white">index.html</span>  <span class="text-yellow-400">4.2 kB</span>     <span class="text-gray-500">[emitted]</span>
+
+<span class="text-green-400">✓ Build complete!</span>
+<span class="text-white">  Total size: 1.73 MB</span>
+<span class="text-white">  Time: 0.26s</span>
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Server Components Section -->
+        <section id="server-components" class="relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="rounded-lg overflow-hidden border dark:border-gray-700">
+                        <div class="flex items-center justify-between bg-gray-100 dark:bg-gray-800 px-4 py-2 border-b dark:border-gray-700">
+                            <div class="flex space-x-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <div class="text-xs font-mono">ProductList.server.jsx</div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-900 p-6 overflow-hidden">
+                            <pre class="font-mono text-sm overflow-x-auto text-gray-800 dark:text-gray-200">
+<span class="text-pink-600">import</span> { fetchProductData } <span class="text-pink-600">from</span> <span class="text-green-600">'./data'</span>;
+<span class="text-pink-600">import</span> { ProductItem } <span class="text-pink-600">from</span> <span class="text-green-600">'./ProductItem'</span>;
+
+<span class="text-pink-600">async function</span> <span class="text-blue-600">ProductList</span>() {
+  <span class="text-gray-500">// This runs on the server, never sent to client</span>
+  <span class="text-purple-600">const</span> products = <span class="text-pink-600">await</span> fetchProductData();
+  
+  <span class="text-pink-600">return</span> (
+    <span class="text-gray-400">&lt;</span><span class="text-blue-600">div</span> <span class="text-yellow-600">className</span>=<span class="text-green-600">"product-list"</span><span class="text-gray-400">&gt;</span>
+      {products.map(product <span class="text-pink-600">=&gt;</span> (
+        <span class="text-gray-400">&lt;</span><span class="text-blue-600">ProductItem</span>
+          <span class="text-yellow-600">key</span>={product.id}
+          <span class="text-yellow-600">product</span>={product}
+        <span class="text-gray-400">/&gt;</span>
+      ))}
+    <span class="text-gray-400">&lt;/</span><span class="text-blue-600">div</span><span class="text-gray-400">&gt;</span>
+  );
+}
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <span class="inline-block py-1 px-3 rounded bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 mb-3 font-medium text-sm">06</span>
+                    <h2 class="text-3xl font-bold mb-4">
+                        <span class="lang-en">Server Components</span>
+                        <span class="lang-zh hidden">服务端组件</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        <span class="lang-en">A new paradigm that allows rendering React components on the server, sending only minimal HTML and data to the client, resulting in smaller bundle sizes and improved performance.</span>
+                        <span class="lang-zh hidden">一种新范式，允许在服务器上渲染React组件，只向客户端发送最小的HTML和数据，从而减小包大小并提高性能。</span>
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-green-100 dark:bg-green-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600 dark:text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2v8"></path>
+                                    <path d="m4.93 10.93 1.41 1.41"></path>
+                                    <path d="M2 18h2"></path>
+                                    <path d="M20 18h2"></path>
+                                    <path d="m19.07 10.93-1.41 1.41"></path>
+                                    <path d="M22 22H2"></path>
+                                    <path d="m8 22 4-10 4 10"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Zero Bundle Size</span>
+                                    <span class="lang-zh hidden">零包体积</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Server components don't add any JavaScript to the client bundle</span>
+                                    <span class="lang-zh hidden">服务器组件不会向客户端包添加任何JavaScript</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-green-100 dark:bg-green-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600 dark:text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                                    <path d="m9 12 2 2 4-4"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Automatic Code Splitting</span>
+                                    <span class="lang-zh hidden">自动代码分割</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Granular updates without full page refreshes</span>
+                                    <span class="lang-zh hidden">无需完全刷新页面即可进行精细更新</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-green-100 dark:bg-green-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600 dark:text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Direct Backend Access</span>
+                                    <span class="lang-zh hidden">直接后端访问</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Components can directly access databases and APIs</span>
+                                    <span class="lang-zh hidden">组件可以直接访问数据库和API</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signals Section -->
+        <section id="signals" class="relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block py-1 px-3 rounded bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200 mb-3 font-medium text-sm">07</span>
+                    <h2 class="text-3xl font-bold mb-4">
+                        <span class="lang-en">Signals</span>
+                        <span class="lang-zh hidden">Signals</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        <span class="lang-en">A fine-grained reactivity primitive for building reactive UI state. Signals provide a more efficient way to manage state compared to traditional reactive approaches.</span>
+                        <span class="lang-zh hidden">用于构建响应式UI状态的细粒度响应式原语。与传统的响应式方法相比，Signals提供了更高效的状态管理方式。</span>
+                    </p>
+                    <div id="signals-demo" class="neumorphic-card p-6 rounded-lg">
+                        <div class="mb-4">
+                            <h3 class="text-lg font-medium mb-2">
+                                <span class="lang-en">Counter with Signals</span>
+                                <span class="lang-zh hidden">使用Signals的计数器</span>
+                            </h3>
+                            <div class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                                <span class="lang-en">Only elements that depend on the signal will update</span>
+                                <span class="lang-zh hidden">只有依赖于信号的元素会更新</span>
+                            </div>
+                            <div class="flex space-x-4 mb-6">
+                                <button id="signals-decrement" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">-</button>
+                                <div id="signals-count" class="px-4 py-2 bg-white dark:bg-gray-800 rounded-lg min-w-[60px] text-center font-bold">0</div>
+                                <button id="signals-increment" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">+</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium mb-2">
+                                <span class="lang-en">Derived Values:</span>
+                                <span class="lang-zh hidden">派生值：</span>
+                            </h4>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div class="border rounded-lg p-3 bg-white/50 dark:bg-gray-800/50">
+                                    <div class="text-gray-600 dark:text-gray-400 mb-1">
+                                        <span class="lang-en">Doubled:</span>
+                                        <span class="lang-zh hidden">加倍：</span>
+                                    </div>
+                                    <div id="signals-doubled" class="font-bold">0</div>
+                                </div>
+                                <div class="border rounded-lg p-3 bg-white/50 dark:bg-gray-800/50">
+                                    <div class="text-gray-600 dark:text-gray-400 mb-1">
+                                        <span class="lang-en">Squared:</span>
+                                        <span class="lang-zh hidden">平方：</span>
+                                    </div>
+                                    <div id="signals-squared" class="font-bold">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-lg overflow-hidden border dark:border-gray-700">
+                    <div class="flex items-center justify-between bg-gray-100 dark:bg-gray-800 px-4 py-2 border-b dark:border-gray-700">
+                        <div class="flex space-x-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <div class="text-xs font-mono">signals-example.js</div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-900 p-6 overflow-hidden">
+                        <pre class="font-mono text-sm overflow-x-auto text-gray-800 dark:text-gray-200">
+<span class="text-pink-600">import</span> { signal, computed } <span class="text-pink-600">from</span> <span class="text-green-600">'@preact/signals-core'</span>;
+
+<span class="text-gray-500">// Create a signal with initial value 0</span>
+<span class="text-purple-600">const</span> count = signal(<span class="text-orange-600">0</span>);
+
+<span class="text-gray-500">// Create computed signals that derive from count</span>
+<span class="text-purple-600">const</span> doubled = computed(<span class="text-pink-600">()</span> => count.value * <span class="text-orange-600">2</span>);
+<span class="text-purple-600">const</span> squared = computed(<span class="text-pink-600">()</span> => count.value ** <span class="text-orange-600">2</span>);
+
+<span class="text-gray-500">// Update the count (all derived values update automatically)</span>
+<span class="text-purple-600">function</span> <span class="text-blue-600">increment</span>() {
+  count.value++;
+}
+
+<span class="text-purple-600">function</span> <span class="text-blue-600">decrement</span>() {
+  count.value--;
+}
+
+<span class="text-gray-500">// Subscribe to changes</span>
+doubled.subscribe(<span class="text-pink-600">value</span> => {
+  console.log(<span class="text-green-600">`Doubled: ${value}`</span>);
+});
+                        </pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Island Architecture Section -->
+        <section id="island-architecture" class="relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="island-demo relative rounded-lg overflow-hidden border dark:border-gray-700 h-[400px] bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-900 dark:to-indigo-950">
+                        <div class="island-static p-6 text-gray-500 dark:text-gray-400 text-sm">
+                            <p>
+                                <span class="lang-en">Static content (no JavaScript) can be rendered quickly...</span>
+                                <span class="lang-zh hidden">静态内容（无JavaScript）可以快速渲染...</span>
+                            </p>
+                        </div>
+                        
+                        <div id="search-island" class="island p-4 m-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg">
+                            <h3 class="font-bold mb-2">
+                                <span class="lang-en">Interactive Search Island</span>
+                                <span class="lang-zh hidden">交互式搜索岛</span>
+                            </h3>
+                            <div class="flex">
+                                <input type="text" id="island-search" placeholder="Search..." class="flex-1 px-3 py-2 border rounded-l-lg focus:outline-none">
+                                <button id="island-search-button" class="bg-indigo-600 text-white px-4 py-2 rounded-r-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div id="island-search-results" class="mt-2 text-sm"></div>
+                        </div>
+
+                        <div id="weather-island" class="island p-4 absolute right-4 bottom-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg" style="width: 180px;">
+                            <h3 class="font-bold text-sm mb-2">
+                                <span class="lang-en">Weather Widget</span>
+                                <span class="lang-zh hidden">天气小部件</span>
+                            </h3>
+                            <div class="flex justify-between items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="5"></circle>
+                                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                                </svg>
+                                <div class="font-bold text-2xl">24°C</div>
+                            </div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">San Francisco</div>
+                        </div>
+                        
+                        <div class="island-static p-6 absolute bottom-0 left-0 text-gray-500 dark:text-gray-400 text-sm">
+                            <p>
+                                <span class="lang-en">...while interactive islands load independently.</span>
+                                <span class="lang-zh hidden">...而交互式岛屿独立加载。</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <span class="inline-block py-1 px-3 rounded bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200 mb-3 font-medium text-sm">08</span>
+                    <h2 class="text-3xl font-bold mb-4">
+                        <span class="lang-en">Island Architecture</span>
+                        <span class="lang-zh hidden">岛屿架构</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        <span class="lang-en">A pattern where the page is composed of islands of interactivity within a sea of static HTML, allowing for smaller JavaScript payloads and faster initial page loads.</span>
+                        <span class="lang-zh hidden">一种模式，页面由静态HTML海洋中的交互性岛屿组成，从而实现更小的JavaScript负载和更快的初始页面加载。</span>
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-indigo-100 dark:bg-indigo-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+                                    <path d="M9 13h6"></path>
+                                    <path d="M12 10v6"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Partial Hydration</span>
+                                    <span class="lang-zh hidden">部分水合</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Only interactive components load JavaScript</span>
+                                    <span class="lang-zh hidden">只有交互式组件加载JavaScript</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-indigo-100 dark:bg-indigo-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Performance Optimization</span>
+                                    <span class="lang-zh hidden">性能优化</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Faster Time to Interactive (TTI)</span>
+                                    <span class="lang-zh hidden">更快的交互时间（TTI）</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-indigo-100 dark:bg-indigo-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 4c0-1.1.9-2 2-2"></path>
+                                    <path d="M20 2c1.1 0 2 .9 2 2"></path>
+                                    <path d="M22 8c0 1.1-.9 2-2 2"></path>
+                                    <path d="M16 10c-1.1 0-2-.9-2-2"></path>
+                                    <path d="M4 4c0-1.1.9-2 2-2"></path>
+                                    <path d="M8 2c1.1 0 2 .9 2 2"></path>
+                                    <path d="M10 8c0 1.1-.9 2-2 2"></path>
+                                    <path d="M4 10c-1.1 0-2-.9-2-2"></path>
+                                    <path d="M14 16c0-1.1.9-2 2-2"></path>
+                                    <path d="M20 14c1.1 0 2 .9 2 2"></path>
+                                    <path d="M22 20c0 1.1-.9 2-2 2"></path>
+                                    <path d="M16 22c-1.1 0-2-.9-2-2"></path>
+                                    <path d="M4 16c0-1.1.9-2 2-2"></path>
+                                    <path d="M8 14c1.1 0 2 .9 2 2"></path>
+                                    <path d="M10 20c0 1.1-.9 2-2 2"></path>
+                                    <path d="M4 22c-1.1 0-2-.9-2-2"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Framework Agnostic</span>
+                                    <span class="lang-zh hidden">框架无关</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Works with React, Vue, Svelte, or any JS framework</span>
+                                    <span class="lang-zh hidden">适用于React、Vue、Svelte或任何JS框架</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HarmonyOS/Cross-Platform Section -->
+        <section id="harmony-os" class="relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block py-1 px-3 rounded bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 mb-3 font-medium text-sm">09</span>
+                    <h2 class="text-3xl font-bold mb-4">
+                        <span class="lang-en">HarmonyOS & Cross-Platform</span>
+                        <span class="lang-zh hidden">鸿蒙系统和跨平台</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        <span class="lang-en">Develop web applications that seamlessly adapt to HarmonyOS and other platforms, ensuring consistent user experiences across multiple operating systems and devices.</span>
+                        <span class="lang-zh hidden">开发能够无缝适应鸿蒙操作系统和其他平台的Web应用程序，确保在多种操作系统和设备上提供一致的用户体验。</span>
+                    </p>
+                    
+                    <div class="harmony-demo neumorphic-card p-6">
+                        <div class="mb-6 flex justify-center">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/HarmonyOS_logo.svg" alt="HarmonyOS Logo" class="h-10">
+                        </div>
+                        
+                        <div class="device-switcher mb-6">
+                            <div class="text-sm font-medium mb-2">
+                                <span class="lang-en">Preview on different devices:</span>
+                                <span class="lang-zh hidden">在不同设备上预览：</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button id="phone-preview" class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded active">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                        <line x1="12" y1="18" x2="12" y2="18"></line>
+                                    </svg>
+                                </button>
+                                <button id="tablet-preview" class="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="3" width="20" height="18" rx="2" ry="2"></rect>
+                                        <line x1="12" y1="17" x2="12" y2="17"></line>
+                                    </svg>
+                                </button>
+                                <button id="watch-preview" class="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="7"></circle>
+                                        <polyline points="12 9 12 12 13.5 13.5"></polyline>
+                                        <path d="M16.51 17.35l-.35 3.83a2 2 0 0 1-2 1.82H9.83a2 2 0 0 1-2-1.82l-.35-3.83m.01-10.7l.35-3.83A2 2 0 0 1 9.83 1h4.35a2 2 0 0 1 2 1.82l.35 3.83"></path>
+                                    </svg>
+                                </button>
+                                <button id="tv-preview" class="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                                        <polyline points="17 2 12 7 7 2"></polyline>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="harmony-preview" class="border rounded-lg overflow-hidden relative" style="height: 300px;">
+                            <div class="device-frame phone-frame active">
+                                <div class="harmony-app bg-white h-full flex flex-col">
+                                    <div class="app-header bg-blue-500 text-white p-3 flex justify-between items-center">
+                                        <div class="text-sm font-medium">
+                                            <span class="lang-en">HarmonyOS App</span>
+                                            <span class="lang-zh hidden">鸿蒙应用</span>
+                                        </div>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="1"></circle>
+                                            <circle cx="19" cy="12" r="1"></circle>
+                                            <circle cx="5" cy="12" r="1"></circle>
+                                        </svg>
+                                    </div>
+                                    <div class="app-content flex-1 p-3 overflow-auto">
+                                        <div class="app-card bg-gray-50 p-3 rounded-lg mb-3 shadow-sm">
+                                            <div class="font-medium mb-1">
+                                                <span class="lang-en">Today's Weather</span>
+                                                <span class="lang-zh hidden">今日天气</span>
+                                            </div>
+                                            <div class="text-sm text-gray-600">Sunny, 24°C</div>
+                                        </div>
+                                        <div class="app-card bg-gray-50 p-3 rounded-lg shadow-sm">
+                                            <div class="font-medium mb-1">
+                                                <span class="lang-en">Notifications</span>
+                                                <span class="lang-zh hidden">通知</span>
+                                            </div>
+                                            <div class="text-sm text-gray-600">3 new messages</div>
+                                        </div>
+                                    </div>
+                                    <div class="app-footer bg-gray-100 p-3 flex justify-around">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="device-frame tablet-frame">
+                                <!-- Tablet UI here -->
+                            </div>
+                            
+                            <div class="device-frame watch-frame">
+                                <!-- Watch UI here -->
+                            </div>
+                            
+                            <div class="device-frame tv-frame">
+                                <!-- TV UI here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="rounded-lg overflow-hidden border dark:border-gray-700">
+                        <div class="flex items-center justify-between bg-gray-100 dark:bg-gray-800 px-4 py-2 border-b dark:border-gray-700">
+                            <div class="flex space-x-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <div class="text-xs font-mono">cross-platform.jsx</div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-900 p-6 overflow-hidden">
+                            <pre class="font-mono text-sm overflow-x-auto text-gray-800 dark:text-gray-200">
+<span class="text-pink-600">import</span> { useState, useEffect } <span class="text-pink-600">from</span> <span class="text-green-600">'react'</span>;
+
+<span class="text-purple-600">const</span> <span class="text-blue-600">CrossPlatformApp</span> = () => {
+  <span class="text-purple-600">const</span> [platform, setPlatform] = useState(<span class="text-green-600">'web'</span>);
+  <span class="text-purple-600">const</span> [uiScale, setUiScale] = useState(<span class="text-orange-600">1</span>);
+  
+  useEffect(() => {
+    <span class="text-pink-600">const</span> detectPlatform = () => {
+      <span class="text-gray-500">// Detect HarmonyOS</span>
+      <span class="text-pink-600">if</span> (navigator.userAgent.includes(<span class="text-green-600">'HarmonyOS'</span>)) {
+        setPlatform(<span class="text-green-600">'harmonyos'</span>);
+        <span class="text-pink-600">const</span> deviceType = getHarmonyDeviceType();
+        
+        <span class="text-pink-600">switch</span> (deviceType) {
+          <span class="text-pink-600">case</span> <span class="text-green-600">'watch'</span>:
+            setUiScale(<span class="text-orange-600">0.7</span>);
+            <span class="text-pink-600">break</span>;
+          <span class="text-pink-600">case</span> <span class="text-green-600">'tv'</span>:
+            setUiScale(<span class="text-orange-600">1.5</span>);
+            <span class="text-pink-600">break</span>;
+          <span class="text-pink-600">default</span>:
+            setUiScale(<span class="text-orange-600">1</span>);
+        }
+      }
+    };
+    
+    detectPlatform();
+  }, []);
+
+  <span class="text-pink-600">return</span> (
+    <span class="text-gray-400">&lt;</span><span class="text-blue-600">div</span> <span class="text-yellow-600">className</span>={\`app-container \${platform}\`}
+         <span class="text-yellow-600">style</span>={{ transform: \`scale(\${uiScale})\` }}<span class="text-gray-400">&gt;</span>
+      <span class="text-gray-400">&lt;</span><span class="text-blue-600">PlatformSpecificHeader</span> <span class="text-yellow-600">platform</span>={platform} <span class="text-gray-400">/&gt;</span>
+      <span class="text-gray-400">&lt;</span><span class="text-blue-600">AppContent</span> <span class="text-gray-400">/&gt;</span>
+      <span class="text-gray-400">&lt;</span><span class="text-blue-600">PlatformSpecificFooter</span> <span class="text-yellow-600">platform</span>={platform} <span class="text-gray-400">/&gt;</span>
+    <span class="text-gray-400">&lt;/</span><span class="text-blue-600">div</span><span class="text-gray-400">&gt;</span>
+  );
+};
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WASM Section -->
+        <section id="wasm" class="relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <div id="wasm-demo" class="rounded-lg border dark:border-gray-700 overflow-hidden">
+                        <div class="flex items-center justify-between bg-gray-100 dark:bg-gray-800 px-4 py-2 border-b dark:border-gray-700">
+                            <div class="flex items-center space-x-2">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/WebAssembly_Logo.svg/1200px-WebAssembly_Logo.svg.png" alt="WASM Logo" class="h-6 w-6">
+                                <div class="text-sm font-medium">WASM Demo</div>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-900 p-6 overflow-hidden">
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium mb-2">
+                                    <span class="lang-en">Image Processing with WASM</span>
+                                    <span class="lang-zh hidden">使用WASM进行图像处理</span>
+                                </label>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                                    <span class="lang-en">Apply filters to images using WebAssembly for high-performance processing</span>
+                                    <span class="lang-zh hidden">使用WebAssembly进行高性能图像滤镜处理</span>
+                                </p>
+                                <div class="flex space-x-3">
+                                    <button id="wasm-grayscale" class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded">
+                                        <span class="lang-en">Grayscale</span>
+                                        <span class="lang-zh hidden">灰度</span>
+                                    </button>
+                                    <button id="wasm-blur" class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded">
+                                        <span class="lang-en">Blur</span>
+                                        <span class="lang-zh hidden">模糊</span>
+                                    </button>
+                                    <button id="wasm-invert" class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded">
+                                        <span class="lang-en">Invert</span>
+                                        <span class="lang-zh hidden">反转</span>
+                                    </button>
+                                    <button id="wasm-reset" class="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded">
+                                        <span class="lang-en">Reset</span>
+                                        <span class="lang-zh hidden">重置</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="wasm-image-container flex justify-center">
+                                <img id="wasm-image" src="https://ik.imagekit.io/serenity/ByteofDev/Blog_Heading_Images/State_of_the_Web_WebAssembly" alt="WASM Processing Demo" class="max-w-full h-auto rounded-lg border dark:border-gray-700" style="max-height: 240px;">
+                            </div>
+                            <div id="wasm-performance" class="mt-4 text-xs text-gray-600 dark:text-gray-400 text-center">
+                                <span class="lang-en">Processing time: </span>
+                                <span class="lang-zh hidden">处理时间：</span>
+                                <span id="wasm-time">0ms</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <span class="inline-block py-1 px-3 rounded bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 mb-3 font-medium text-sm">10</span>
+                    <h2 class="text-3xl font-bold mb-4">
+                        <span class="lang-en">WebAssembly (WASM)</span>
+                        <span class="lang-zh hidden">WebAssembly (WASM)</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        <span class="lang-en">Run native-speed code in the browser with WebAssembly, bringing desktop-level performance to web applications for complex tasks like image processing, gaming, and data visualization.</span>
+                        <span class="lang-zh hidden">在浏览器中以原生速度运行代码，为复杂任务（如图像处理、游戏和数据可视化）带来桌面级性能。</span>
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-100 dark:bg-purple-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-600 dark:text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Near-Native Performance</span>
+                                    <span class="lang-zh hidden">接近原生性能</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Execute computationally intensive tasks at near-native speed</span>
+                                    <span class="lang-zh hidden">以接近原生速度执行计算密集型任务</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-100 dark:bg-purple-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-600 dark:text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m21.21 15.89-9-9a2 2 0 0 0-2.83 0l-9 9a2 2 0 0 0 0 2.83l9 9a2 2 0 0 0 2.83 0l9-9a2 2 0 0 0 0-2.83z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Language Agnostic</span>
+                                    <span class="lang-zh hidden">语言无关</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Compile code from Rust, C++, AssemblyScript, and more</span>
+                                    <span class="lang-zh hidden">从Rust、C++、AssemblyScript等语言编译代码</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-100 dark:bg-purple-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-600 dark:text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Security by Design</span>
+                                    <span class="lang-zh hidden">安全设计</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Executes in a sandboxed environment with strict memory isolation</span>
+                                    <span class="lang-zh hidden">在具有严格内存隔离的沙盒环境中执行</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Container Queries Section -->
+        <section id="container-queries" class="relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block py-1 px-3 rounded bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200 mb-3 font-medium text-sm">11</span>
+                    <h2 class="text-3xl font-bold mb-4">
+                        <span class="lang-en">Container Queries</span>
+                        <span class="lang-zh hidden">容器查询</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        <span class="lang-en">Style elements based on their parent container's size rather than the viewport, enabling truly responsive components that adapt to their context regardless of screen size.</span>
+                        <span class="lang-zh hidden">根据父容器的大小而不是视口来设置元素样式，使组件能够真正响应式地适应其上下文，而不受屏幕大小的影响。</span>
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-100 dark:bg-pink-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pink-600 dark:text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                                    <rect x="9" y="9" width="6" height="6"></rect>
+                                    <line x1="9" y1="1" x2="9" y2="4"></line>
+                                    <line x1="15" y1="1" x2="15" y2="4"></line>
+                                    <line x1="9" y1="20" x2="9" y2="23"></line>
+                                    <line x1="15" y1="20" x2="15" y2="23"></line>
+                                    <line x1="20" y1="9" x2="23" y2="9"></line>
+                                    <line x1="20" y1="14" x2="23" y2="14"></line>
+                                    <line x1="1" y1="9" x2="4" y2="9"></line>
+                                    <line x1="1" y1="14" x2="4" y2="14"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Component-Level Responsiveness</span>
+                                    <span class="lang-zh hidden">组件级响应性</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Styles adapt based on the container, not just the screen</span>
+                                    <span class="lang-zh hidden">样式根据容器而非仅根据屏幕进行适配</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-pink-100 dark:bg-pink-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pink-600 dark:text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Reusable Components</span>
+                                    <span class="lang-zh hidden">可重用组件</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Build once, adapt automatically in different contexts</span>
+                                    <span class="lang-zh hidden">构建一次，在不同上下文中自动适配</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="container-demo-controls mt-6">
+                        <div class="text-sm font-medium mb-2">
+                            <span class="lang-en">Resize container to see the queries in action:</span>
+                            <span class="lang-zh hidden">调整容器大小以查看查询效果：</span>
+                        </div>
+                        <input type="range" id="container-size" min="200" max="800" value="400" class="w-full">
+                        <div class="text-xs text-gray-600 dark:text-gray-400 flex justify-between mt-1">
+                            <span>200px</span>
+                            <span>800px</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div id="container-demo-wrapper" class="border dark:border-gray-700 rounded-lg p-4" style="width: 400px; margin: 0 auto;">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-2 text-center">
+                            Container Width: <span id="container-size-display">400px</span>
+                        </div>
+                        <div id="container-demo" class="container-query-demo">
+                            <div class="product-card">
+                                <div class="product-image">
+                                    <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1201&q=80" alt="Product">
+                                </div>
+                                <div class="product-info">
+                                    <h3 class="product-title">Premium Wireless Headphones</h3>
+                                    <p class="product-description">Experience crystal-clear audio with these comfortable, noise-cancelling headphones. Perfect for work or play.</p>
+                                    <div class="product-meta">
+                                        <div class="product-price">$129.99</div>
+                                        <button class="product-button">
+                                            <span class="lang-en">Add to Cart</span>
+                                            <span class="lang-zh hidden">加入购物车</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Voice Search Section -->
+        <section id="voice-search" class="relative">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="voice-search-demo neumorphic-card p-6 rounded-lg">
+                        <div class="voice-search-browser rounded-lg border dark:border-gray-700 overflow-hidden">
+                            <div class="flex items-center bg-gray-100 dark:bg-gray-800 px-4 py-2 border-b dark:border-gray-700">
+                                <div class="flex space-x-2 mr-4">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                </div>
+                                <div class="search-bar flex flex-1 items-center bg-white dark:bg-gray-700 rounded-lg px-3 py-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                    <input type="text" id="voice-search-input" class="flex-1 bg-transparent border-none focus:outline-none text-sm" placeholder="Search or speak...">
+                                    <button id="browser-voice-button" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                            <line x1="12" x2="12" y1="19" y2="22"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="browser-content bg-white dark:bg-gray-900 p-6" style="height: 250px;">
+                                <div id="voice-search-content" class="h-full flex items-center justify-center">
+                                    <div class="text-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto text-teal-500 mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                            <line x1="12" x2="12" y1="19" y2="22"></line>
+                                        </svg>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                                            <span class="lang-en">Try a voice search like:</span>
+                                            <span class="lang-zh hidden">尝试语音搜索，例如：</span>
+                                        </p>
+                                        <p class="text-sm font-medium">
+                                            <span class="lang-en">"Show me the latest web development trends"</span>
+                                            <span class="lang-zh hidden">"显示最新的Web开发趋势"</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <span class="inline-block py-1 px-3 rounded bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200 mb-3 font-medium text-sm">12</span>
+                    <h2 class="text-3xl font-bold mb-4">
+                        <span class="lang-en">Voice Search Optimization</span>
+                        <span class="lang-zh hidden">语音搜索优化</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        <span class="lang-en">Enhance web experiences with voice interaction, making content accessible through natural language commands and questions, improving accessibility and user convenience.</span>
+                        <span class="lang-zh hidden">通过语音交互增强网络体验，使内容可通过自然语言命令和问题访问，提高可访问性和用户便利性。</span>
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-teal-100 dark:bg-teal-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                    <line x1="12" x2="12" y1="19" y2="22"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Natural Language Interfaces</span>
+                                    <span class="lang-zh hidden">自然语言界面</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Interact via voice commands using Web Speech API</span>
+                                    <span class="lang-zh hidden">使用Web Speech API通过语音命令进行交互</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-teal-100 dark:bg-teal-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Semantic Search Optimization</span>
+                                    <span class="lang-zh hidden">语义搜索优化</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Structure content to answer conversational queries</span>
+                                    <span class="lang-zh hidden">结构化内容以回答对话式查询</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-teal-100 dark:bg-teal-900/50 p-3 rounded-lg mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-teal-600 dark:text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold">
+                                    <span class="lang-en">Structured Data Implementation</span>
+                                    <span class="lang-zh hidden">结构化数据实现</span>
+                                </h3>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">
+                                    <span class="lang-en">Help search engines understand and present content in voice search results</span>
+                                    <span class="lang-zh hidden">帮助搜索引擎理解并在语音搜索结果中呈现内容</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-100 dark:bg-gray-800 py-12 mt-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-xl font-bold">Frontend<span class="text-accent">Oracle</span></h2>
+                    <p class="text-gray-600 dark:text-gray-400 mt-2">
+                        <span class="lang-en">Showcasing the future of web development</span>
+                        <span class="lang-zh hidden">展示Web开发的未来</span>
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-8">
+                    <a href="#ai-driven-design" class="hover:text-accent">
+                        <span class="lang-en">AI-Driven Design</span>
+                        <span class="lang-zh hidden">AI驱动设计</span>
+                    </a>
+                    <a href="#3d-interaction" class="hover:text-accent">
+                        <span class="lang-en">3D Interaction</span>
+                        <span class="lang-zh hidden">3D交互</span>
+                    </a>
+                    <a href="#container-queries" class="hover:text-accent">
+                        <span class="lang-en">Container Queries</span>
+                        <span class="lang-zh hidden">容器查询</span>
+                    </a>
+                    <a href="#wasm" class="hover:text-accent">
+                        <span class="lang-en">WebAssembly</span>
+                        <span class="lang-zh hidden">WebAssembly</span>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-700 mt-8 pt-8 text-center text-sm text-gray-600 dark:text-gray-400">
+                Built with <a href="https://flowith.net" target="_blank" class="text-accent hover:underline">Flowith Oracle</a>.
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="services.js"></script>
+    <script src="voice-search.js"></script>
+    <script src="container-queries.js"></script>
+    <script src="neumorphism.js"></script>
+    <script src="island-architecture.js"></script>
+    <script src="htmx-demo.js"></script>
+    <script src="3d-interact.js"></script>
+    <script src="signals.js"></script>
+
+    <script>
+        window.addEventListener("wheel", (e)=> {
+            const isPinching = e.ctrlKey
+            if(isPinching) e.preventDefault()
+        }, { passive: false })
+    </script>
+</body>
+</html>

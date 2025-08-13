@@ -1,0 +1,8 @@
+<svg width="800" height="154" viewBox="0 0 800 154" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(140, 73)" fill="#3D72D7">
+    <path d="M0 -35 L0 35 L28 35 L28 15 L50 15 L50 35 L78 35 L78 -35 L50 -35 L50 -15 L28 -15 L28 -35Z"/>
+    <path d="M120 -35 L98 35 L128 35 L150 -35Z"/>
+    <path d="M183 -35 L183 35 L250 35 L250 10 L211 10 L211 -10 L250 -10 L250 -35Z"/>
+    <path d="M300 -35 L300 35 L328 35 L328 0 L345 35 L375 35 L350 -5 L370 -35 L340 -35 L328 -8 L328 -35Z"/>
+  </g>
+</svg>

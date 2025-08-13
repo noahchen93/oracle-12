@@ -1,0 +1,12 @@
+<svg width="800" height="154" viewBox="0 0 800 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(0, 0)">
+    <path d="M66.4556 0.159988L0.455566 37.16L0.455566 111.16L66.4556 148.16L132.456 111.16V37.16L66.4556 0.159988ZM111.556 98.56L66.4556 125.76L21.3556 98.56V49.76L66.4556 22.56L111.556 49.76V98.56Z" fill="#B7410E"/>
+    <path d="M66.4556 60.16L81.8556 43.16L52.6556 43.16L66.4556 60.16Z" fill="#B7410E"/>
+    <path d="M66.4556 93.76L52.6556 110.76L81.8556 110.76L66.4556 93.76Z" fill="#B7410E"/>
+    <path d="M43.6556 75.76H89.2556V70.36H43.6556V75.76Z" fill="#B7410E"/>
+  </g>
+  <g transform="translate(170, 25)">
+    <text x="0" y="50" font-family="Arial, sans-serif" font-size="30" fill="#B7410E" font-weight="bold">Rust Toolchain</text>
+    <text x="0" y="85" font-family="Arial, sans-serif" font-size="20" fill="#777">Performance & Safety</text>
+  </g>
+</svg>
